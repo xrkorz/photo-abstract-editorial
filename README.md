@@ -70,13 +70,14 @@
 
 ### 方式一：作为 Codex Skill 使用
 
-1. 将整个 `photo-abstract-editorial` 文件夹复制到你的 Codex skills 目录，例如 `~/.codex/skills/`
-2. 开启新的 Codex 对话，上传一张希望处理的照片
-3. 直接提出需求，例如：
+1. 安装 Python 3.10+，将整个 `photo-abstract-editorial` 文件夹复制到 Codex skills 目录，例如 `~/.codex/skills/`
+2. 在该文件夹中创建虚拟环境并安装依赖：`python -m venv .venv`，然后运行 `.venv/bin/python -m pip install -r requirements.txt`（Windows 使用 `.venv\Scripts\python.exe`）
+3. 开启新的 Codex 对话，上传一张希望处理的照片
+4. 直接提出需求，例如：
 
    > 使用 `photo-abstract-editorial` 将这张照片制作成摄影与抽象面板组合的编辑作品。
 
-4. Skill 会将原图保留在成品的上方或主要区域，并在下方创建由原图关系推导出的极简抽象面板。成品中只保留一个原创英文标题（可选副标题）。
+5. Skill 使用本地合成脚本将未裁切原片与抽象面板拼接，并排入原创英文标题（可选副标题）。图片生成模型只负责抽象构思，不负责重画照片。
 
 ### 方式二：作为提示词直接使用
 
@@ -118,7 +119,11 @@
 photo-abstract-editorial/
 ├── SKILL.md                         # Skill 工作流程与约束
 ├── agents/openai.yaml               # Codex 界面元数据
+├── requirements.txt                 # Pillow 依赖
+├── scripts/compose.py               # 原片与设计面板合成器
 ├── references/
+│   ├── compositor.md                # 本地配方与运行约定
+│   ├── visual-direction.md          # 按照片题材提炼关系
 │   ├── photo-abstract-editorial-prompt.zh-CN.md
 │   └── photo-abstract-editorial-prompt.en.md
 └── assets/examples/                 # 示例图片
@@ -191,7 +196,7 @@ The skill includes the complete prompt in both Chinese and English.
 
    > 使用 `photo-abstract-editorial` 将这张照片制作成摄影与抽象面板组合的编辑作品。
 
-4. Skill 会将原图保留在成品的上方或主要区域，并在下方创建由原图关系推导出的极简抽象面板。成品中只保留一个原创英文标题（可选副标题）。
+5. Skill 使用本地合成脚本将未裁切原片与抽象面板拼接，并排入原创英文标题（可选副标题）。图片生成模型只负责抽象构思，不负责重画照片。
 
 也可以直接打开下列文件，并将其作为图像生成提示词使用：
 
@@ -219,7 +224,11 @@ The skill includes the complete prompt in both Chinese and English.
 photo-abstract-editorial/
 ├── SKILL.md                         # Skill 工作流程与约束
 ├── agents/openai.yaml               # Codex 界面元数据
+├── requirements.txt                 # Pillow 依赖
+├── scripts/compose.py               # 原片与设计面板合成器
 ├── references/
+│   ├── compositor.md                # 本地配方与运行约定
+│   ├── visual-direction.md          # 按照片题材提炼关系
 │   ├── photo-abstract-editorial-prompt.zh-CN.md
 │   └── photo-abstract-editorial-prompt.en.md
 └── assets/examples/                 # 5 张示例图片
